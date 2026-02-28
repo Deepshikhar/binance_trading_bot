@@ -1,0 +1,567 @@
+2026-02-28 15:29:52,726 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 15:29:52,727 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.04}
+2026-02-28 15:29:53,368 | INFO | root | Received response: {'orderId': 12561856917, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'wnPGQ71TnN0OnLOiVdVYtJ', 'price': '0.00', 'avgPrice': '0.00', 'origQty': '0.040', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'MARKET', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'MARKET', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772272793303}
+2026-02-28 15:39:20,292 | INFO | werkzeug | [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8080
+ * Running on http://192.168.29.4:8080
+2026-02-28 15:39:20,292 | INFO | werkzeug | [33mPress CTRL+C to quit[0m
+2026-02-28 15:39:30,203 | INFO | werkzeug | 127.0.0.1 - - [28/Feb/2026 15:39:30] "GET / HTTP/1.1" 200 -
+2026-02-28 15:40:36,938 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 15:40:36,940 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'LIMIT', 'quantity': 0.001, 'price': 63512, 'timeInForce': 'GTC'}
+2026-02-28 15:40:37,698 | ERROR | root | API error: APIError(code=-4164): Order's notional must be no smaller than 100 (unless you choose reduce only).
+2026-02-28 15:40:37,698 | ERROR | root | Failed to place order via UI
+Traceback (most recent call last):
+  File "/Users/deepshikhar/Documents/Internship_Assignments/Python_Developer_Intern_Assignment/ui.py", line 187, in place_order
+    response = service.create_limit_order(symbol, side, quantity, price)
+  File "/Users/deepshikhar/Documents/Internship_Assignments/Python_Developer_Intern_Assignment/bot/orders.py", line 17, in create_limit_order
+    return self.client.place_order(
+           ~~~~~~~~~~~~~~~~~~~~~~~^
+        symbol=symbol,
+        ^^^^^^^^^^^^^^
+    ...<4 lines>...
+        timeInForce="GTC"
+        ^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/deepshikhar/Documents/Internship_Assignments/Python_Developer_Intern_Assignment/bot/client.py", line 30, in place_order
+    response = self.client.futures_create_order(**kwargs)
+  File "/Users/deepshikhar/anaconda3/envs/mlops_test/lib/python3.14/site-packages/binance/client.py", line 6504, in futures_create_order
+    return self._request_futures_api('post', 'order', True, data=params)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/deepshikhar/anaconda3/envs/mlops_test/lib/python3.14/site-packages/binance/client.py", line 383, in _request_futures_api
+    return self._request(method, uri, signed, True, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/deepshikhar/anaconda3/envs/mlops_test/lib/python3.14/site-packages/binance/client.py", line 359, in _request
+    return self._handle_response(self.response)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/deepshikhar/anaconda3/envs/mlops_test/lib/python3.14/site-packages/binance/client.py", line 368, in _handle_response
+    raise BinanceAPIException(response, response.status_code, response.text)
+binance.exceptions.BinanceAPIException: APIError(code=-4164): Order's notional must be no smaller than 100 (unless you choose reduce only).
+2026-02-28 15:40:37,713 | INFO | werkzeug | 127.0.0.1 - - [28/Feb/2026 15:40:37] "POST /place_order HTTP/1.1" 200 -
+2026-02-28 15:40:50,194 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 15:40:50,195 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'LIMIT', 'quantity': 0.01, 'price': 63512, 'timeInForce': 'GTC'}
+2026-02-28 15:40:50,740 | INFO | root | Received response: {'orderId': 12561903573, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'Q4gHu4YxzZD8VBEhxLNEiH', 'price': '63512.00', 'avgPrice': '0.00', 'origQty': '0.010', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'LIMIT', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'LIMIT', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772273450675}
+2026-02-28 15:40:50,745 | INFO | werkzeug | 127.0.0.1 - - [28/Feb/2026 15:40:50] "POST /place_order HTTP/1.1" 200 -
+2026-02-28 15:41:32,288 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 15:41:32,289 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'SELL', 'type': 'LIMIT', 'quantity': 0.01, 'price': 63520, 'timeInForce': 'GTC'}
+2026-02-28 15:41:33,036 | INFO | root | Received response: {'orderId': 12561909542, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'npgwwZtuLo6m7cDYo0wL4Y', 'price': '63520.00', 'avgPrice': '0.00', 'origQty': '0.010', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'LIMIT', 'reduceOnly': False, 'closePosition': False, 'side': 'SELL', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'LIMIT', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772273492858}
+2026-02-28 15:41:33,044 | INFO | werkzeug | 127.0.0.1 - - [28/Feb/2026 15:41:33] "POST /place_order HTTP/1.1" 200 -
+2026-02-28 15:43:30,262 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 15:43:30,262 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'SELL', 'type': 'MARKET', 'quantity': 0.5}
+2026-02-28 15:43:30,731 | INFO | root | Received response: {'orderId': 12561918525, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'bdgRxnu9kgzjOXFDGjJapS', 'price': '0.00', 'avgPrice': '0.00', 'origQty': '0.500', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'MARKET', 'reduceOnly': False, 'closePosition': False, 'side': 'SELL', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'MARKET', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772273610669}
+2026-02-28 15:43:30,733 | INFO | werkzeug | 127.0.0.1 - - [28/Feb/2026 15:43:30] "POST /place_order HTTP/1.1" 200 -
+2026-02-28 15:44:44,035 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 15:44:44,036 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.5}
+2026-02-28 15:44:44,596 | INFO | root | Received response: {'orderId': 12561922397, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'GWJ3KErnkrObWyUV3LE149', 'price': '0.00', 'avgPrice': '0.00', 'origQty': '0.500', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'MARKET', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'MARKET', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772273684533}
+2026-02-28 15:44:44,603 | INFO | werkzeug | 127.0.0.1 - - [28/Feb/2026 15:44:44] "POST /place_order HTTP/1.1" 200 -
+2026-02-28 15:46:10,166 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 15:46:10,167 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'SELL', 'type': 'LIMIT', 'quantity': 0.5, 'price': 63535, 'timeInForce': 'GTC'}
+2026-02-28 15:46:10,839 | INFO | root | Received response: {'orderId': 12561932191, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'BjVRClcKQHOOBYT5575gxc', 'price': '63535.00', 'avgPrice': '0.00', 'origQty': '0.500', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'LIMIT', 'reduceOnly': False, 'closePosition': False, 'side': 'SELL', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'LIMIT', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772273770733}
+2026-02-28 15:46:10,843 | INFO | werkzeug | 127.0.0.1 - - [28/Feb/2026 15:46:10] "POST /place_order HTTP/1.1" 200 -
+2026-02-28 15:46:58,545 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 15:46:58,546 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'LIMIT', 'quantity': 50.0, 'price': 63538, 'timeInForce': 'GTC'}
+2026-02-28 15:46:59,100 | ERROR | root | API error: APIError(code=-2019): Margin is insufficient.
+2026-02-28 15:46:59,100 | ERROR | root | Failed to place order via UI
+Traceback (most recent call last):
+  File "/Users/deepshikhar/Documents/Internship_Assignments/Python_Developer_Intern_Assignment/ui.py", line 187, in place_order
+    response = service.create_limit_order(symbol, side, quantity, price)
+  File "/Users/deepshikhar/Documents/Internship_Assignments/Python_Developer_Intern_Assignment/bot/orders.py", line 17, in create_limit_order
+    return self.client.place_order(
+           ~~~~~~~~~~~~~~~~~~~~~~~^
+        symbol=symbol,
+        ^^^^^^^^^^^^^^
+    ...<4 lines>...
+        timeInForce="GTC"
+        ^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/deepshikhar/Documents/Internship_Assignments/Python_Developer_Intern_Assignment/bot/client.py", line 30, in place_order
+    response = self.client.futures_create_order(**kwargs)
+  File "/Users/deepshikhar/anaconda3/envs/mlops_test/lib/python3.14/site-packages/binance/client.py", line 6504, in futures_create_order
+    return self._request_futures_api('post', 'order', True, data=params)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/deepshikhar/anaconda3/envs/mlops_test/lib/python3.14/site-packages/binance/client.py", line 383, in _request_futures_api
+    return self._request(method, uri, signed, True, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/deepshikhar/anaconda3/envs/mlops_test/lib/python3.14/site-packages/binance/client.py", line 359, in _request
+    return self._handle_response(self.response)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/deepshikhar/anaconda3/envs/mlops_test/lib/python3.14/site-packages/binance/client.py", line 368, in _handle_response
+    raise BinanceAPIException(response, response.status_code, response.text)
+binance.exceptions.BinanceAPIException: APIError(code=-2019): Margin is insufficient.
+2026-02-28 15:46:59,108 | INFO | werkzeug | 127.0.0.1 - - [28/Feb/2026 15:46:59] "POST /place_order HTTP/1.1" 200 -
+2026-02-28 15:47:06,406 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 15:47:06,407 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'LIMIT', 'quantity': 5.0, 'price': 63538, 'timeInForce': 'GTC'}
+2026-02-28 15:47:06,931 | ERROR | root | API error: APIError(code=-2019): Margin is insufficient.
+2026-02-28 15:47:06,931 | ERROR | root | Failed to place order via UI
+Traceback (most recent call last):
+  File "/Users/deepshikhar/Documents/Internship_Assignments/Python_Developer_Intern_Assignment/ui.py", line 187, in place_order
+    response = service.create_limit_order(symbol, side, quantity, price)
+  File "/Users/deepshikhar/Documents/Internship_Assignments/Python_Developer_Intern_Assignment/bot/orders.py", line 17, in create_limit_order
+    return self.client.place_order(
+           ~~~~~~~~~~~~~~~~~~~~~~~^
+        symbol=symbol,
+        ^^^^^^^^^^^^^^
+    ...<4 lines>...
+        timeInForce="GTC"
+        ^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/deepshikhar/Documents/Internship_Assignments/Python_Developer_Intern_Assignment/bot/client.py", line 30, in place_order
+    response = self.client.futures_create_order(**kwargs)
+  File "/Users/deepshikhar/anaconda3/envs/mlops_test/lib/python3.14/site-packages/binance/client.py", line 6504, in futures_create_order
+    return self._request_futures_api('post', 'order', True, data=params)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/deepshikhar/anaconda3/envs/mlops_test/lib/python3.14/site-packages/binance/client.py", line 383, in _request_futures_api
+    return self._request(method, uri, signed, True, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/deepshikhar/anaconda3/envs/mlops_test/lib/python3.14/site-packages/binance/client.py", line 359, in _request
+    return self._handle_response(self.response)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/deepshikhar/anaconda3/envs/mlops_test/lib/python3.14/site-packages/binance/client.py", line 368, in _handle_response
+    raise BinanceAPIException(response, response.status_code, response.text)
+binance.exceptions.BinanceAPIException: APIError(code=-2019): Margin is insufficient.
+2026-02-28 15:47:06,935 | INFO | werkzeug | 127.0.0.1 - - [28/Feb/2026 15:47:06] "POST /place_order HTTP/1.1" 200 -
+2026-02-28 15:47:13,224 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 15:47:13,224 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'LIMIT', 'quantity': 0.8, 'price': 63538, 'timeInForce': 'GTC'}
+2026-02-28 15:47:13,765 | INFO | root | Received response: {'orderId': 12561941556, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'NfrgaGWqmQiuvMnXWwPIvW', 'price': '63538.00', 'avgPrice': '0.00', 'origQty': '0.800', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'LIMIT', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'LIMIT', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772273833686}
+2026-02-28 15:47:13,771 | INFO | werkzeug | 127.0.0.1 - - [28/Feb/2026 15:47:13] "POST /place_order HTTP/1.1" 200 -
+2026-02-28 16:11:37,063 | INFO | werkzeug | [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8080
+ * Running on http://192.168.29.4:8080
+2026-02-28 16:11:37,063 | INFO | werkzeug | [33mPress CTRL+C to quit[0m
+2026-02-28 16:11:41,794 | INFO | werkzeug | 127.0.0.1 - - [28/Feb/2026 16:11:41] "GET / HTTP/1.1" 200 -
+2026-02-28 16:19:03,242 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:19:03,242 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:19:03,242 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:19:03,242 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:19:03,242 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:19:03,242 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:19:03,242 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:19:03,242 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:19:03,242 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:19:03,244 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.2}
+2026-02-28 16:19:03,244 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.2}
+2026-02-28 16:19:03,244 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.2}
+2026-02-28 16:19:03,244 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.2}
+2026-02-28 16:19:03,244 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.2}
+2026-02-28 16:19:03,244 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.2}
+2026-02-28 16:19:03,244 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.2}
+2026-02-28 16:19:03,244 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.2}
+2026-02-28 16:19:03,244 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.2}
+2026-02-28 16:19:03,776 | INFO | root | Received response: {'orderId': 12562109922, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'vRFUqHq4GjWpvExaU94O5H', 'price': '0.00', 'avgPrice': '0.00', 'origQty': '0.200', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'MARKET', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'MARKET', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275743720}
+2026-02-28 16:19:03,776 | INFO | root | Received response: {'orderId': 12562109922, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'vRFUqHq4GjWpvExaU94O5H', 'price': '0.00', 'avgPrice': '0.00', 'origQty': '0.200', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'MARKET', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'MARKET', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275743720}
+2026-02-28 16:19:03,776 | INFO | root | Received response: {'orderId': 12562109922, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'vRFUqHq4GjWpvExaU94O5H', 'price': '0.00', 'avgPrice': '0.00', 'origQty': '0.200', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'MARKET', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'MARKET', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275743720}
+2026-02-28 16:19:03,776 | INFO | root | Received response: {'orderId': 12562109922, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'vRFUqHq4GjWpvExaU94O5H', 'price': '0.00', 'avgPrice': '0.00', 'origQty': '0.200', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'MARKET', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'MARKET', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275743720}
+2026-02-28 16:19:03,776 | INFO | root | Received response: {'orderId': 12562109922, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'vRFUqHq4GjWpvExaU94O5H', 'price': '0.00', 'avgPrice': '0.00', 'origQty': '0.200', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'MARKET', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'MARKET', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275743720}
+2026-02-28 16:19:03,776 | INFO | root | Received response: {'orderId': 12562109922, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'vRFUqHq4GjWpvExaU94O5H', 'price': '0.00', 'avgPrice': '0.00', 'origQty': '0.200', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'MARKET', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'MARKET', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275743720}
+2026-02-28 16:19:03,776 | INFO | root | Received response: {'orderId': 12562109922, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'vRFUqHq4GjWpvExaU94O5H', 'price': '0.00', 'avgPrice': '0.00', 'origQty': '0.200', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'MARKET', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'MARKET', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275743720}
+2026-02-28 16:19:03,776 | INFO | root | Received response: {'orderId': 12562109922, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'vRFUqHq4GjWpvExaU94O5H', 'price': '0.00', 'avgPrice': '0.00', 'origQty': '0.200', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'MARKET', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'MARKET', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275743720}
+2026-02-28 16:19:03,776 | INFO | root | Received response: {'orderId': 12562109922, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'vRFUqHq4GjWpvExaU94O5H', 'price': '0.00', 'avgPrice': '0.00', 'origQty': '0.200', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'MARKET', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'MARKET', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275743720}
+2026-02-28 16:19:50,980 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:19:50,980 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:19:50,980 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:19:50,980 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:19:50,980 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:19:50,980 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:19:50,980 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:19:50,980 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:19:50,980 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:19:50,980 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:19:50,980 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:19:50,980 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:19:50,980 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:19:50,980 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:19:50,980 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:19:50,980 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:19:50,980 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:19:50,980 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:19:50,980 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:19:50,980 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:19:50,980 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:19:50,980 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:19:50,980 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:19:50,983 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 20.0}
+2026-02-28 16:19:50,983 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 20.0}
+2026-02-28 16:19:50,983 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 20.0}
+2026-02-28 16:19:50,983 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 20.0}
+2026-02-28 16:19:50,983 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 20.0}
+2026-02-28 16:19:50,983 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 20.0}
+2026-02-28 16:19:50,983 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 20.0}
+2026-02-28 16:19:50,983 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 20.0}
+2026-02-28 16:19:50,983 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 20.0}
+2026-02-28 16:19:50,983 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 20.0}
+2026-02-28 16:19:50,983 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 20.0}
+2026-02-28 16:19:50,983 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 20.0}
+2026-02-28 16:19:50,983 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 20.0}
+2026-02-28 16:19:50,983 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 20.0}
+2026-02-28 16:19:50,983 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 20.0}
+2026-02-28 16:19:50,983 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 20.0}
+2026-02-28 16:19:50,983 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 20.0}
+2026-02-28 16:19:50,983 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 20.0}
+2026-02-28 16:19:50,983 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 20.0}
+2026-02-28 16:19:50,983 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 20.0}
+2026-02-28 16:19:50,983 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 20.0}
+2026-02-28 16:19:50,983 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 20.0}
+2026-02-28 16:19:50,983 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 20.0}
+2026-02-28 16:19:51,218 | ERROR | root | API error: APIError(code=-2019): Margin is insufficient.
+2026-02-28 16:19:51,218 | ERROR | root | API error: APIError(code=-2019): Margin is insufficient.
+2026-02-28 16:19:51,218 | ERROR | root | API error: APIError(code=-2019): Margin is insufficient.
+2026-02-28 16:19:51,218 | ERROR | root | API error: APIError(code=-2019): Margin is insufficient.
+2026-02-28 16:19:51,218 | ERROR | root | API error: APIError(code=-2019): Margin is insufficient.
+2026-02-28 16:19:51,218 | ERROR | root | API error: APIError(code=-2019): Margin is insufficient.
+2026-02-28 16:19:51,218 | ERROR | root | API error: APIError(code=-2019): Margin is insufficient.
+2026-02-28 16:19:51,218 | ERROR | root | API error: APIError(code=-2019): Margin is insufficient.
+2026-02-28 16:19:51,218 | ERROR | root | API error: APIError(code=-2019): Margin is insufficient.
+2026-02-28 16:19:51,218 | ERROR | root | API error: APIError(code=-2019): Margin is insufficient.
+2026-02-28 16:19:51,218 | ERROR | root | API error: APIError(code=-2019): Margin is insufficient.
+2026-02-28 16:19:51,218 | ERROR | root | API error: APIError(code=-2019): Margin is insufficient.
+2026-02-28 16:19:51,218 | ERROR | root | API error: APIError(code=-2019): Margin is insufficient.
+2026-02-28 16:19:51,218 | ERROR | root | API error: APIError(code=-2019): Margin is insufficient.
+2026-02-28 16:19:51,218 | ERROR | root | API error: APIError(code=-2019): Margin is insufficient.
+2026-02-28 16:19:51,218 | ERROR | root | API error: APIError(code=-2019): Margin is insufficient.
+2026-02-28 16:19:51,218 | ERROR | root | API error: APIError(code=-2019): Margin is insufficient.
+2026-02-28 16:19:51,218 | ERROR | root | API error: APIError(code=-2019): Margin is insufficient.
+2026-02-28 16:19:51,218 | ERROR | root | API error: APIError(code=-2019): Margin is insufficient.
+2026-02-28 16:19:51,218 | ERROR | root | API error: APIError(code=-2019): Margin is insufficient.
+2026-02-28 16:19:51,218 | ERROR | root | API error: APIError(code=-2019): Margin is insufficient.
+2026-02-28 16:19:51,218 | ERROR | root | API error: APIError(code=-2019): Margin is insufficient.
+2026-02-28 16:19:51,218 | ERROR | root | API error: APIError(code=-2019): Margin is insufficient.
+2026-02-28 16:19:55,435 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:19:55,435 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:19:55,435 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:19:55,435 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:19:55,435 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:19:55,435 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:19:55,435 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:19:55,435 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:19:55,435 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:19:55,435 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:19:55,435 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:19:55,435 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:19:55,435 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:19:55,435 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:19:55,435 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:19:55,435 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:19:55,435 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:19:55,435 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:19:55,435 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:19:55,435 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:19:55,435 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:19:55,435 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:19:55,435 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:19:55,435 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:19:55,435 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:19:55,435 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:19:55,437 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 2.0}
+2026-02-28 16:19:55,437 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 2.0}
+2026-02-28 16:19:55,437 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 2.0}
+2026-02-28 16:19:55,437 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 2.0}
+2026-02-28 16:19:55,437 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 2.0}
+2026-02-28 16:19:55,437 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 2.0}
+2026-02-28 16:19:55,437 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 2.0}
+2026-02-28 16:19:55,437 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 2.0}
+2026-02-28 16:19:55,437 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 2.0}
+2026-02-28 16:19:55,437 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 2.0}
+2026-02-28 16:19:55,437 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 2.0}
+2026-02-28 16:19:55,437 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 2.0}
+2026-02-28 16:19:55,437 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 2.0}
+2026-02-28 16:19:55,437 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 2.0}
+2026-02-28 16:19:55,437 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 2.0}
+2026-02-28 16:19:55,437 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 2.0}
+2026-02-28 16:19:55,437 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 2.0}
+2026-02-28 16:19:55,437 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 2.0}
+2026-02-28 16:19:55,437 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 2.0}
+2026-02-28 16:19:55,437 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 2.0}
+2026-02-28 16:19:55,437 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 2.0}
+2026-02-28 16:19:55,437 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 2.0}
+2026-02-28 16:19:55,437 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 2.0}
+2026-02-28 16:19:55,437 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 2.0}
+2026-02-28 16:19:55,437 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 2.0}
+2026-02-28 16:19:55,437 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 2.0}
+2026-02-28 16:19:55,950 | ERROR | root | API error: APIError(code=-2019): Margin is insufficient.
+2026-02-28 16:19:55,950 | ERROR | root | API error: APIError(code=-2019): Margin is insufficient.
+2026-02-28 16:19:55,950 | ERROR | root | API error: APIError(code=-2019): Margin is insufficient.
+2026-02-28 16:19:55,950 | ERROR | root | API error: APIError(code=-2019): Margin is insufficient.
+2026-02-28 16:19:55,950 | ERROR | root | API error: APIError(code=-2019): Margin is insufficient.
+2026-02-28 16:19:55,950 | ERROR | root | API error: APIError(code=-2019): Margin is insufficient.
+2026-02-28 16:19:55,950 | ERROR | root | API error: APIError(code=-2019): Margin is insufficient.
+2026-02-28 16:19:55,950 | ERROR | root | API error: APIError(code=-2019): Margin is insufficient.
+2026-02-28 16:19:55,950 | ERROR | root | API error: APIError(code=-2019): Margin is insufficient.
+2026-02-28 16:19:55,950 | ERROR | root | API error: APIError(code=-2019): Margin is insufficient.
+2026-02-28 16:19:55,950 | ERROR | root | API error: APIError(code=-2019): Margin is insufficient.
+2026-02-28 16:19:55,950 | ERROR | root | API error: APIError(code=-2019): Margin is insufficient.
+2026-02-28 16:19:55,950 | ERROR | root | API error: APIError(code=-2019): Margin is insufficient.
+2026-02-28 16:19:55,950 | ERROR | root | API error: APIError(code=-2019): Margin is insufficient.
+2026-02-28 16:19:55,950 | ERROR | root | API error: APIError(code=-2019): Margin is insufficient.
+2026-02-28 16:19:55,950 | ERROR | root | API error: APIError(code=-2019): Margin is insufficient.
+2026-02-28 16:19:55,950 | ERROR | root | API error: APIError(code=-2019): Margin is insufficient.
+2026-02-28 16:19:55,950 | ERROR | root | API error: APIError(code=-2019): Margin is insufficient.
+2026-02-28 16:19:55,950 | ERROR | root | API error: APIError(code=-2019): Margin is insufficient.
+2026-02-28 16:19:55,950 | ERROR | root | API error: APIError(code=-2019): Margin is insufficient.
+2026-02-28 16:19:55,950 | ERROR | root | API error: APIError(code=-2019): Margin is insufficient.
+2026-02-28 16:19:55,950 | ERROR | root | API error: APIError(code=-2019): Margin is insufficient.
+2026-02-28 16:19:55,950 | ERROR | root | API error: APIError(code=-2019): Margin is insufficient.
+2026-02-28 16:19:55,950 | ERROR | root | API error: APIError(code=-2019): Margin is insufficient.
+2026-02-28 16:19:55,950 | ERROR | root | API error: APIError(code=-2019): Margin is insufficient.
+2026-02-28 16:19:55,950 | ERROR | root | API error: APIError(code=-2019): Margin is insufficient.
+2026-02-28 16:20:08,259 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:20:08,259 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:20:08,259 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:20:08,259 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:20:08,259 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:20:08,259 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:20:08,259 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:20:08,259 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:20:08,259 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:20:08,259 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:20:08,259 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:20:08,259 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:20:08,259 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:20:08,259 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:20:08,259 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:20:08,259 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:20:08,259 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:20:08,259 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:20:08,259 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:20:08,259 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:20:08,259 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:20:08,259 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:20:08,259 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:20:08,259 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:20:08,259 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:20:08,259 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:20:08,259 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:20:08,259 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:20:08,259 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:20:08,259 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:20:08,259 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:20:08,262 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.005}
+2026-02-28 16:20:08,262 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.005}
+2026-02-28 16:20:08,262 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.005}
+2026-02-28 16:20:08,262 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.005}
+2026-02-28 16:20:08,262 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.005}
+2026-02-28 16:20:08,262 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.005}
+2026-02-28 16:20:08,262 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.005}
+2026-02-28 16:20:08,262 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.005}
+2026-02-28 16:20:08,262 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.005}
+2026-02-28 16:20:08,262 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.005}
+2026-02-28 16:20:08,262 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.005}
+2026-02-28 16:20:08,262 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.005}
+2026-02-28 16:20:08,262 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.005}
+2026-02-28 16:20:08,262 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.005}
+2026-02-28 16:20:08,262 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.005}
+2026-02-28 16:20:08,262 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.005}
+2026-02-28 16:20:08,262 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.005}
+2026-02-28 16:20:08,262 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.005}
+2026-02-28 16:20:08,262 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.005}
+2026-02-28 16:20:08,262 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.005}
+2026-02-28 16:20:08,262 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.005}
+2026-02-28 16:20:08,262 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.005}
+2026-02-28 16:20:08,262 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.005}
+2026-02-28 16:20:08,262 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.005}
+2026-02-28 16:20:08,262 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.005}
+2026-02-28 16:20:08,262 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.005}
+2026-02-28 16:20:08,262 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.005}
+2026-02-28 16:20:08,262 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.005}
+2026-02-28 16:20:08,262 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.005}
+2026-02-28 16:20:08,262 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.005}
+2026-02-28 16:20:08,262 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.005}
+2026-02-28 16:20:08,776 | INFO | root | Received response: {'orderId': 12562116907, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'E7YOSXdtUbmn11SOvWyPix', 'price': '0.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'MARKET', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'MARKET', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275808721}
+2026-02-28 16:20:08,776 | INFO | root | Received response: {'orderId': 12562116907, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'E7YOSXdtUbmn11SOvWyPix', 'price': '0.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'MARKET', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'MARKET', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275808721}
+2026-02-28 16:20:08,776 | INFO | root | Received response: {'orderId': 12562116907, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'E7YOSXdtUbmn11SOvWyPix', 'price': '0.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'MARKET', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'MARKET', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275808721}
+2026-02-28 16:20:08,776 | INFO | root | Received response: {'orderId': 12562116907, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'E7YOSXdtUbmn11SOvWyPix', 'price': '0.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'MARKET', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'MARKET', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275808721}
+2026-02-28 16:20:08,776 | INFO | root | Received response: {'orderId': 12562116907, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'E7YOSXdtUbmn11SOvWyPix', 'price': '0.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'MARKET', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'MARKET', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275808721}
+2026-02-28 16:20:08,776 | INFO | root | Received response: {'orderId': 12562116907, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'E7YOSXdtUbmn11SOvWyPix', 'price': '0.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'MARKET', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'MARKET', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275808721}
+2026-02-28 16:20:08,776 | INFO | root | Received response: {'orderId': 12562116907, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'E7YOSXdtUbmn11SOvWyPix', 'price': '0.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'MARKET', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'MARKET', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275808721}
+2026-02-28 16:20:08,776 | INFO | root | Received response: {'orderId': 12562116907, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'E7YOSXdtUbmn11SOvWyPix', 'price': '0.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'MARKET', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'MARKET', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275808721}
+2026-02-28 16:20:08,776 | INFO | root | Received response: {'orderId': 12562116907, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'E7YOSXdtUbmn11SOvWyPix', 'price': '0.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'MARKET', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'MARKET', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275808721}
+2026-02-28 16:20:08,776 | INFO | root | Received response: {'orderId': 12562116907, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'E7YOSXdtUbmn11SOvWyPix', 'price': '0.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'MARKET', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'MARKET', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275808721}
+2026-02-28 16:20:08,776 | INFO | root | Received response: {'orderId': 12562116907, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'E7YOSXdtUbmn11SOvWyPix', 'price': '0.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'MARKET', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'MARKET', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275808721}
+2026-02-28 16:20:08,776 | INFO | root | Received response: {'orderId': 12562116907, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'E7YOSXdtUbmn11SOvWyPix', 'price': '0.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'MARKET', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'MARKET', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275808721}
+2026-02-28 16:20:08,776 | INFO | root | Received response: {'orderId': 12562116907, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'E7YOSXdtUbmn11SOvWyPix', 'price': '0.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'MARKET', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'MARKET', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275808721}
+2026-02-28 16:20:08,776 | INFO | root | Received response: {'orderId': 12562116907, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'E7YOSXdtUbmn11SOvWyPix', 'price': '0.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'MARKET', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'MARKET', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275808721}
+2026-02-28 16:20:08,776 | INFO | root | Received response: {'orderId': 12562116907, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'E7YOSXdtUbmn11SOvWyPix', 'price': '0.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'MARKET', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'MARKET', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275808721}
+2026-02-28 16:20:08,776 | INFO | root | Received response: {'orderId': 12562116907, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'E7YOSXdtUbmn11SOvWyPix', 'price': '0.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'MARKET', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'MARKET', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275808721}
+2026-02-28 16:20:08,776 | INFO | root | Received response: {'orderId': 12562116907, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'E7YOSXdtUbmn11SOvWyPix', 'price': '0.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'MARKET', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'MARKET', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275808721}
+2026-02-28 16:20:08,776 | INFO | root | Received response: {'orderId': 12562116907, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'E7YOSXdtUbmn11SOvWyPix', 'price': '0.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'MARKET', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'MARKET', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275808721}
+2026-02-28 16:20:08,776 | INFO | root | Received response: {'orderId': 12562116907, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'E7YOSXdtUbmn11SOvWyPix', 'price': '0.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'MARKET', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'MARKET', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275808721}
+2026-02-28 16:20:08,776 | INFO | root | Received response: {'orderId': 12562116907, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'E7YOSXdtUbmn11SOvWyPix', 'price': '0.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'MARKET', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'MARKET', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275808721}
+2026-02-28 16:20:08,776 | INFO | root | Received response: {'orderId': 12562116907, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'E7YOSXdtUbmn11SOvWyPix', 'price': '0.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'MARKET', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'MARKET', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275808721}
+2026-02-28 16:20:08,776 | INFO | root | Received response: {'orderId': 12562116907, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'E7YOSXdtUbmn11SOvWyPix', 'price': '0.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'MARKET', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'MARKET', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275808721}
+2026-02-28 16:20:08,776 | INFO | root | Received response: {'orderId': 12562116907, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'E7YOSXdtUbmn11SOvWyPix', 'price': '0.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'MARKET', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'MARKET', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275808721}
+2026-02-28 16:20:08,776 | INFO | root | Received response: {'orderId': 12562116907, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'E7YOSXdtUbmn11SOvWyPix', 'price': '0.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'MARKET', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'MARKET', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275808721}
+2026-02-28 16:20:08,776 | INFO | root | Received response: {'orderId': 12562116907, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'E7YOSXdtUbmn11SOvWyPix', 'price': '0.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'MARKET', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'MARKET', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275808721}
+2026-02-28 16:20:08,776 | INFO | root | Received response: {'orderId': 12562116907, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'E7YOSXdtUbmn11SOvWyPix', 'price': '0.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'MARKET', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'MARKET', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275808721}
+2026-02-28 16:20:08,776 | INFO | root | Received response: {'orderId': 12562116907, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'E7YOSXdtUbmn11SOvWyPix', 'price': '0.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'MARKET', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'MARKET', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275808721}
+2026-02-28 16:20:08,776 | INFO | root | Received response: {'orderId': 12562116907, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'E7YOSXdtUbmn11SOvWyPix', 'price': '0.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'MARKET', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'MARKET', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275808721}
+2026-02-28 16:20:08,776 | INFO | root | Received response: {'orderId': 12562116907, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'E7YOSXdtUbmn11SOvWyPix', 'price': '0.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'MARKET', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'MARKET', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275808721}
+2026-02-28 16:20:08,776 | INFO | root | Received response: {'orderId': 12562116907, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'E7YOSXdtUbmn11SOvWyPix', 'price': '0.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'MARKET', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'MARKET', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275808721}
+2026-02-28 16:20:08,776 | INFO | root | Received response: {'orderId': 12562116907, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'E7YOSXdtUbmn11SOvWyPix', 'price': '0.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'MARKET', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'MARKET', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275808721}
+2026-02-28 16:21:29,800 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:21:29,800 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:21:29,800 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:21:29,800 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:21:29,800 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:21:29,800 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:21:29,800 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:21:29,800 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:21:29,800 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:21:29,800 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:21:29,800 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:21:29,800 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:21:29,800 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:21:29,800 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:21:29,800 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:21:29,800 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:21:29,800 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:21:29,800 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:21:29,800 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:21:29,800 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:21:29,800 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:21:29,800 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:21:29,800 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:21:29,800 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:21:29,800 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:21:29,800 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:21:29,800 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:21:29,800 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:21:29,800 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:21:29,800 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:21:29,800 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:21:29,800 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:21:29,800 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:21:29,800 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:21:29,800 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:21:29,800 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:21:29,800 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:21:29,800 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:21:29,800 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:21:29,800 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:21:29,800 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:21:29,800 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:21:29,800 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:21:29,800 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:21:29,800 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:21:29,800 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:21:29,800 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:21:29,800 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:21:29,800 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:21:29,800 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:21:29,800 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:21:29,800 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:21:29,800 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:21:29,800 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:21:29,800 | INFO | root | Initialized Binance Futures Testnet Client
+2026-02-28 16:21:29,808 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'LIMIT', 'quantity': 0.005, 'price': 63909.0, 'timeInForce': 'GTC'}
+2026-02-28 16:21:29,808 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'LIMIT', 'quantity': 0.005, 'price': 63909.0, 'timeInForce': 'GTC'}
+2026-02-28 16:21:29,808 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'LIMIT', 'quantity': 0.005, 'price': 63909.0, 'timeInForce': 'GTC'}
+2026-02-28 16:21:29,808 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'LIMIT', 'quantity': 0.005, 'price': 63909.0, 'timeInForce': 'GTC'}
+2026-02-28 16:21:29,808 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'LIMIT', 'quantity': 0.005, 'price': 63909.0, 'timeInForce': 'GTC'}
+2026-02-28 16:21:29,808 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'LIMIT', 'quantity': 0.005, 'price': 63909.0, 'timeInForce': 'GTC'}
+2026-02-28 16:21:29,808 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'LIMIT', 'quantity': 0.005, 'price': 63909.0, 'timeInForce': 'GTC'}
+2026-02-28 16:21:29,808 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'LIMIT', 'quantity': 0.005, 'price': 63909.0, 'timeInForce': 'GTC'}
+2026-02-28 16:21:29,808 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'LIMIT', 'quantity': 0.005, 'price': 63909.0, 'timeInForce': 'GTC'}
+2026-02-28 16:21:29,808 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'LIMIT', 'quantity': 0.005, 'price': 63909.0, 'timeInForce': 'GTC'}
+2026-02-28 16:21:29,808 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'LIMIT', 'quantity': 0.005, 'price': 63909.0, 'timeInForce': 'GTC'}
+2026-02-28 16:21:29,808 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'LIMIT', 'quantity': 0.005, 'price': 63909.0, 'timeInForce': 'GTC'}
+2026-02-28 16:21:29,808 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'LIMIT', 'quantity': 0.005, 'price': 63909.0, 'timeInForce': 'GTC'}
+2026-02-28 16:21:29,808 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'LIMIT', 'quantity': 0.005, 'price': 63909.0, 'timeInForce': 'GTC'}
+2026-02-28 16:21:29,808 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'LIMIT', 'quantity': 0.005, 'price': 63909.0, 'timeInForce': 'GTC'}
+2026-02-28 16:21:29,808 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'LIMIT', 'quantity': 0.005, 'price': 63909.0, 'timeInForce': 'GTC'}
+2026-02-28 16:21:29,808 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'LIMIT', 'quantity': 0.005, 'price': 63909.0, 'timeInForce': 'GTC'}
+2026-02-28 16:21:29,808 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'LIMIT', 'quantity': 0.005, 'price': 63909.0, 'timeInForce': 'GTC'}
+2026-02-28 16:21:29,808 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'LIMIT', 'quantity': 0.005, 'price': 63909.0, 'timeInForce': 'GTC'}
+2026-02-28 16:21:29,808 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'LIMIT', 'quantity': 0.005, 'price': 63909.0, 'timeInForce': 'GTC'}
+2026-02-28 16:21:29,808 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'LIMIT', 'quantity': 0.005, 'price': 63909.0, 'timeInForce': 'GTC'}
+2026-02-28 16:21:29,808 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'LIMIT', 'quantity': 0.005, 'price': 63909.0, 'timeInForce': 'GTC'}
+2026-02-28 16:21:29,808 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'LIMIT', 'quantity': 0.005, 'price': 63909.0, 'timeInForce': 'GTC'}
+2026-02-28 16:21:29,808 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'LIMIT', 'quantity': 0.005, 'price': 63909.0, 'timeInForce': 'GTC'}
+2026-02-28 16:21:29,808 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'LIMIT', 'quantity': 0.005, 'price': 63909.0, 'timeInForce': 'GTC'}
+2026-02-28 16:21:29,808 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'LIMIT', 'quantity': 0.005, 'price': 63909.0, 'timeInForce': 'GTC'}
+2026-02-28 16:21:29,808 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'LIMIT', 'quantity': 0.005, 'price': 63909.0, 'timeInForce': 'GTC'}
+2026-02-28 16:21:29,808 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'LIMIT', 'quantity': 0.005, 'price': 63909.0, 'timeInForce': 'GTC'}
+2026-02-28 16:21:29,808 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'LIMIT', 'quantity': 0.005, 'price': 63909.0, 'timeInForce': 'GTC'}
+2026-02-28 16:21:29,808 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'LIMIT', 'quantity': 0.005, 'price': 63909.0, 'timeInForce': 'GTC'}
+2026-02-28 16:21:29,808 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'LIMIT', 'quantity': 0.005, 'price': 63909.0, 'timeInForce': 'GTC'}
+2026-02-28 16:21:29,808 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'LIMIT', 'quantity': 0.005, 'price': 63909.0, 'timeInForce': 'GTC'}
+2026-02-28 16:21:29,808 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'LIMIT', 'quantity': 0.005, 'price': 63909.0, 'timeInForce': 'GTC'}
+2026-02-28 16:21:29,808 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'LIMIT', 'quantity': 0.005, 'price': 63909.0, 'timeInForce': 'GTC'}
+2026-02-28 16:21:29,808 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'LIMIT', 'quantity': 0.005, 'price': 63909.0, 'timeInForce': 'GTC'}
+2026-02-28 16:21:29,808 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'LIMIT', 'quantity': 0.005, 'price': 63909.0, 'timeInForce': 'GTC'}
+2026-02-28 16:21:29,808 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'LIMIT', 'quantity': 0.005, 'price': 63909.0, 'timeInForce': 'GTC'}
+2026-02-28 16:21:29,808 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'LIMIT', 'quantity': 0.005, 'price': 63909.0, 'timeInForce': 'GTC'}
+2026-02-28 16:21:29,808 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'LIMIT', 'quantity': 0.005, 'price': 63909.0, 'timeInForce': 'GTC'}
+2026-02-28 16:21:29,808 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'LIMIT', 'quantity': 0.005, 'price': 63909.0, 'timeInForce': 'GTC'}
+2026-02-28 16:21:29,808 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'LIMIT', 'quantity': 0.005, 'price': 63909.0, 'timeInForce': 'GTC'}
+2026-02-28 16:21:29,808 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'LIMIT', 'quantity': 0.005, 'price': 63909.0, 'timeInForce': 'GTC'}
+2026-02-28 16:21:29,808 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'LIMIT', 'quantity': 0.005, 'price': 63909.0, 'timeInForce': 'GTC'}
+2026-02-28 16:21:29,808 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'LIMIT', 'quantity': 0.005, 'price': 63909.0, 'timeInForce': 'GTC'}
+2026-02-28 16:21:29,808 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'LIMIT', 'quantity': 0.005, 'price': 63909.0, 'timeInForce': 'GTC'}
+2026-02-28 16:21:29,808 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'LIMIT', 'quantity': 0.005, 'price': 63909.0, 'timeInForce': 'GTC'}
+2026-02-28 16:21:29,808 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'LIMIT', 'quantity': 0.005, 'price': 63909.0, 'timeInForce': 'GTC'}
+2026-02-28 16:21:29,808 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'LIMIT', 'quantity': 0.005, 'price': 63909.0, 'timeInForce': 'GTC'}
+2026-02-28 16:21:29,808 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'LIMIT', 'quantity': 0.005, 'price': 63909.0, 'timeInForce': 'GTC'}
+2026-02-28 16:21:29,808 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'LIMIT', 'quantity': 0.005, 'price': 63909.0, 'timeInForce': 'GTC'}
+2026-02-28 16:21:29,808 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'LIMIT', 'quantity': 0.005, 'price': 63909.0, 'timeInForce': 'GTC'}
+2026-02-28 16:21:29,808 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'LIMIT', 'quantity': 0.005, 'price': 63909.0, 'timeInForce': 'GTC'}
+2026-02-28 16:21:29,808 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'LIMIT', 'quantity': 0.005, 'price': 63909.0, 'timeInForce': 'GTC'}
+2026-02-28 16:21:29,808 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'LIMIT', 'quantity': 0.005, 'price': 63909.0, 'timeInForce': 'GTC'}
+2026-02-28 16:21:29,808 | INFO | root | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'LIMIT', 'quantity': 0.005, 'price': 63909.0, 'timeInForce': 'GTC'}
+2026-02-28 16:21:30,361 | INFO | root | Received response: {'orderId': 12562131102, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'pbKK0STicGBlJvb07Z209R', 'price': '63909.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'LIMIT', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'LIMIT', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275890308}
+2026-02-28 16:21:30,361 | INFO | root | Received response: {'orderId': 12562131102, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'pbKK0STicGBlJvb07Z209R', 'price': '63909.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'LIMIT', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'LIMIT', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275890308}
+2026-02-28 16:21:30,361 | INFO | root | Received response: {'orderId': 12562131102, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'pbKK0STicGBlJvb07Z209R', 'price': '63909.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'LIMIT', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'LIMIT', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275890308}
+2026-02-28 16:21:30,361 | INFO | root | Received response: {'orderId': 12562131102, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'pbKK0STicGBlJvb07Z209R', 'price': '63909.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'LIMIT', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'LIMIT', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275890308}
+2026-02-28 16:21:30,361 | INFO | root | Received response: {'orderId': 12562131102, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'pbKK0STicGBlJvb07Z209R', 'price': '63909.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'LIMIT', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'LIMIT', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275890308}
+2026-02-28 16:21:30,361 | INFO | root | Received response: {'orderId': 12562131102, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'pbKK0STicGBlJvb07Z209R', 'price': '63909.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'LIMIT', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'LIMIT', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275890308}
+2026-02-28 16:21:30,361 | INFO | root | Received response: {'orderId': 12562131102, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'pbKK0STicGBlJvb07Z209R', 'price': '63909.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'LIMIT', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'LIMIT', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275890308}
+2026-02-28 16:21:30,361 | INFO | root | Received response: {'orderId': 12562131102, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'pbKK0STicGBlJvb07Z209R', 'price': '63909.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'LIMIT', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'LIMIT', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275890308}
+2026-02-28 16:21:30,361 | INFO | root | Received response: {'orderId': 12562131102, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'pbKK0STicGBlJvb07Z209R', 'price': '63909.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'LIMIT', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'LIMIT', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275890308}
+2026-02-28 16:21:30,361 | INFO | root | Received response: {'orderId': 12562131102, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'pbKK0STicGBlJvb07Z209R', 'price': '63909.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'LIMIT', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'LIMIT', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275890308}
+2026-02-28 16:21:30,361 | INFO | root | Received response: {'orderId': 12562131102, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'pbKK0STicGBlJvb07Z209R', 'price': '63909.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'LIMIT', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'LIMIT', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275890308}
+2026-02-28 16:21:30,361 | INFO | root | Received response: {'orderId': 12562131102, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'pbKK0STicGBlJvb07Z209R', 'price': '63909.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'LIMIT', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'LIMIT', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275890308}
+2026-02-28 16:21:30,361 | INFO | root | Received response: {'orderId': 12562131102, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'pbKK0STicGBlJvb07Z209R', 'price': '63909.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'LIMIT', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'LIMIT', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275890308}
+2026-02-28 16:21:30,361 | INFO | root | Received response: {'orderId': 12562131102, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'pbKK0STicGBlJvb07Z209R', 'price': '63909.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'LIMIT', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'LIMIT', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275890308}
+2026-02-28 16:21:30,361 | INFO | root | Received response: {'orderId': 12562131102, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'pbKK0STicGBlJvb07Z209R', 'price': '63909.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'LIMIT', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'LIMIT', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275890308}
+2026-02-28 16:21:30,361 | INFO | root | Received response: {'orderId': 12562131102, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'pbKK0STicGBlJvb07Z209R', 'price': '63909.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'LIMIT', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'LIMIT', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275890308}
+2026-02-28 16:21:30,361 | INFO | root | Received response: {'orderId': 12562131102, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'pbKK0STicGBlJvb07Z209R', 'price': '63909.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'LIMIT', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'LIMIT', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275890308}
+2026-02-28 16:21:30,361 | INFO | root | Received response: {'orderId': 12562131102, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'pbKK0STicGBlJvb07Z209R', 'price': '63909.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'LIMIT', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'LIMIT', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275890308}
+2026-02-28 16:21:30,361 | INFO | root | Received response: {'orderId': 12562131102, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'pbKK0STicGBlJvb07Z209R', 'price': '63909.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'LIMIT', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'LIMIT', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275890308}
+2026-02-28 16:21:30,361 | INFO | root | Received response: {'orderId': 12562131102, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'pbKK0STicGBlJvb07Z209R', 'price': '63909.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'LIMIT', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'LIMIT', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275890308}
+2026-02-28 16:21:30,361 | INFO | root | Received response: {'orderId': 12562131102, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'pbKK0STicGBlJvb07Z209R', 'price': '63909.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'LIMIT', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'LIMIT', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275890308}
+2026-02-28 16:21:30,361 | INFO | root | Received response: {'orderId': 12562131102, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'pbKK0STicGBlJvb07Z209R', 'price': '63909.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'LIMIT', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'LIMIT', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275890308}
+2026-02-28 16:21:30,361 | INFO | root | Received response: {'orderId': 12562131102, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'pbKK0STicGBlJvb07Z209R', 'price': '63909.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'LIMIT', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'LIMIT', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275890308}
+2026-02-28 16:21:30,361 | INFO | root | Received response: {'orderId': 12562131102, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'pbKK0STicGBlJvb07Z209R', 'price': '63909.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'LIMIT', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'LIMIT', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275890308}
+2026-02-28 16:21:30,361 | INFO | root | Received response: {'orderId': 12562131102, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'pbKK0STicGBlJvb07Z209R', 'price': '63909.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'LIMIT', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'LIMIT', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275890308}
+2026-02-28 16:21:30,361 | INFO | root | Received response: {'orderId': 12562131102, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'pbKK0STicGBlJvb07Z209R', 'price': '63909.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'LIMIT', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'LIMIT', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275890308}
+2026-02-28 16:21:30,361 | INFO | root | Received response: {'orderId': 12562131102, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'pbKK0STicGBlJvb07Z209R', 'price': '63909.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'LIMIT', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'LIMIT', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275890308}
+2026-02-28 16:21:30,361 | INFO | root | Received response: {'orderId': 12562131102, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'pbKK0STicGBlJvb07Z209R', 'price': '63909.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'LIMIT', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'LIMIT', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275890308}
+2026-02-28 16:21:30,361 | INFO | root | Received response: {'orderId': 12562131102, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'pbKK0STicGBlJvb07Z209R', 'price': '63909.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'LIMIT', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'LIMIT', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275890308}
+2026-02-28 16:21:30,361 | INFO | root | Received response: {'orderId': 12562131102, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'pbKK0STicGBlJvb07Z209R', 'price': '63909.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'LIMIT', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'LIMIT', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275890308}
+2026-02-28 16:21:30,361 | INFO | root | Received response: {'orderId': 12562131102, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'pbKK0STicGBlJvb07Z209R', 'price': '63909.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'LIMIT', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'LIMIT', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275890308}
+2026-02-28 16:21:30,361 | INFO | root | Received response: {'orderId': 12562131102, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'pbKK0STicGBlJvb07Z209R', 'price': '63909.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'LIMIT', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'LIMIT', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275890308}
+2026-02-28 16:21:30,361 | INFO | root | Received response: {'orderId': 12562131102, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'pbKK0STicGBlJvb07Z209R', 'price': '63909.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'LIMIT', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'LIMIT', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275890308}
+2026-02-28 16:21:30,361 | INFO | root | Received response: {'orderId': 12562131102, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'pbKK0STicGBlJvb07Z209R', 'price': '63909.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'LIMIT', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'LIMIT', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275890308}
+2026-02-28 16:21:30,361 | INFO | root | Received response: {'orderId': 12562131102, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'pbKK0STicGBlJvb07Z209R', 'price': '63909.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'LIMIT', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'LIMIT', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275890308}
+2026-02-28 16:21:30,361 | INFO | root | Received response: {'orderId': 12562131102, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'pbKK0STicGBlJvb07Z209R', 'price': '63909.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'LIMIT', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'LIMIT', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275890308}
+2026-02-28 16:21:30,361 | INFO | root | Received response: {'orderId': 12562131102, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'pbKK0STicGBlJvb07Z209R', 'price': '63909.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'LIMIT', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'LIMIT', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275890308}
+2026-02-28 16:21:30,361 | INFO | root | Received response: {'orderId': 12562131102, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'pbKK0STicGBlJvb07Z209R', 'price': '63909.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'LIMIT', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'LIMIT', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275890308}
+2026-02-28 16:21:30,361 | INFO | root | Received response: {'orderId': 12562131102, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'pbKK0STicGBlJvb07Z209R', 'price': '63909.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'LIMIT', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'LIMIT', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275890308}
+2026-02-28 16:21:30,361 | INFO | root | Received response: {'orderId': 12562131102, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'pbKK0STicGBlJvb07Z209R', 'price': '63909.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'LIMIT', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'LIMIT', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275890308}
+2026-02-28 16:21:30,361 | INFO | root | Received response: {'orderId': 12562131102, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'pbKK0STicGBlJvb07Z209R', 'price': '63909.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'LIMIT', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'LIMIT', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275890308}
+2026-02-28 16:21:30,361 | INFO | root | Received response: {'orderId': 12562131102, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'pbKK0STicGBlJvb07Z209R', 'price': '63909.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'LIMIT', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'LIMIT', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275890308}
+2026-02-28 16:21:30,361 | INFO | root | Received response: {'orderId': 12562131102, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'pbKK0STicGBlJvb07Z209R', 'price': '63909.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'LIMIT', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'LIMIT', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275890308}
+2026-02-28 16:21:30,361 | INFO | root | Received response: {'orderId': 12562131102, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'pbKK0STicGBlJvb07Z209R', 'price': '63909.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'LIMIT', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'LIMIT', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275890308}
+2026-02-28 16:21:30,361 | INFO | root | Received response: {'orderId': 12562131102, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'pbKK0STicGBlJvb07Z209R', 'price': '63909.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'LIMIT', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'LIMIT', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275890308}
+2026-02-28 16:21:30,361 | INFO | root | Received response: {'orderId': 12562131102, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'pbKK0STicGBlJvb07Z209R', 'price': '63909.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'LIMIT', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'LIMIT', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275890308}
+2026-02-28 16:21:30,361 | INFO | root | Received response: {'orderId': 12562131102, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'pbKK0STicGBlJvb07Z209R', 'price': '63909.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'LIMIT', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'LIMIT', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275890308}
+2026-02-28 16:21:30,361 | INFO | root | Received response: {'orderId': 12562131102, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'pbKK0STicGBlJvb07Z209R', 'price': '63909.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'LIMIT', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'LIMIT', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275890308}
+2026-02-28 16:21:30,361 | INFO | root | Received response: {'orderId': 12562131102, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'pbKK0STicGBlJvb07Z209R', 'price': '63909.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'LIMIT', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'LIMIT', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275890308}
+2026-02-28 16:21:30,361 | INFO | root | Received response: {'orderId': 12562131102, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'pbKK0STicGBlJvb07Z209R', 'price': '63909.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'LIMIT', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'LIMIT', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275890308}
+2026-02-28 16:21:30,361 | INFO | root | Received response: {'orderId': 12562131102, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'pbKK0STicGBlJvb07Z209R', 'price': '63909.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'LIMIT', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'LIMIT', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275890308}
+2026-02-28 16:21:30,361 | INFO | root | Received response: {'orderId': 12562131102, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'pbKK0STicGBlJvb07Z209R', 'price': '63909.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'LIMIT', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'LIMIT', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275890308}
+2026-02-28 16:21:30,361 | INFO | root | Received response: {'orderId': 12562131102, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'pbKK0STicGBlJvb07Z209R', 'price': '63909.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'LIMIT', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'LIMIT', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275890308}
+2026-02-28 16:21:30,361 | INFO | root | Received response: {'orderId': 12562131102, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'pbKK0STicGBlJvb07Z209R', 'price': '63909.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'LIMIT', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'LIMIT', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275890308}
+2026-02-28 16:21:30,361 | INFO | root | Received response: {'orderId': 12562131102, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'pbKK0STicGBlJvb07Z209R', 'price': '63909.00', 'avgPrice': '0.00', 'origQty': '0.005', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'LIMIT', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'LIMIT', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1772275890308}
